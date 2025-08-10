@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { Search, Upload, Plus, Package, FolderOpen, Tag, Newspaper, Image, MessageSquare, Users, Phone, Info, LogOut, CloudLightning as Lightning, Edit, Trash2, Zap, Star } from 'lucide-react';
 import logo from '../logo.png'
+import supabase from './config/supabaseConfig.js';
 interface Product {
   id: number;
   name: string;
