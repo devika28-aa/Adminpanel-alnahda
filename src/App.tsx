@@ -461,7 +461,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
         return (
           <div className="space-y-8">
             {/* Add Product Form */}
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Add New Product</h2>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
@@ -591,7 +591,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Categories':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Categories Management</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {categories.map((category) => (
@@ -618,7 +618,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Offers':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Offers</h2>
               
               {/* Add Offer Form */}
@@ -695,7 +695,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'News':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">News Management</h2>
               <div className="space-y-6">
                 {news.map((item) => (
@@ -723,7 +723,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Team Members':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Team Members</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {teamMembers.map((member) => (
@@ -753,7 +753,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Gallery':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Gallery</h2>
               
               {/* Add to Gallery Form */}
@@ -822,7 +822,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Testimonials':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <div className="flex justify-between items-center mb-8">
                 <h2 className="text-2xl font-bold text-white">Testimonials</h2>
                 <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all duration-200">
@@ -918,7 +918,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Contact Info':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Edit Contact Information</h2>
               
               <div className="space-y-6">
@@ -996,7 +996,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'About Us':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-700 rounded-xl p-8">
+            <div className="bg-slate-900 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">About Us</h2>
               
               <div className="space-y-6">
