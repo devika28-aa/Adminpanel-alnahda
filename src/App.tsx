@@ -48,18 +48,17 @@ interface GalleryItem {
 }
 
 interface ContactInfo {
+  id?: number;
   email: string;
   phone: string;
   address: string;
   city: string;
   country: string;
   mapUrl: string;
+  compdes: string;
 }
 
-interface AboutUsInfo {
-  content: string;
-  lastUpdated: string;
-}
+
 
 interface Offer {
   id: number;
@@ -86,36 +85,8 @@ function App() {
   // Dashboard states
   const [activeMenu, setActiveMenu] = useState('Products');
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
-  const [products, setProducts] = useState<Product[]>([
-    {
-      id: 1,
-      name: 'AUTOMATIC SWING DOOR',
-      category: 'Door Systems',
-      description: 'High-quality automatic swing door system with advanced sensors.',
-      image: 'https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop'
-    },
-    {
-      id: 2,
-      name: 'Smart Security System',
-      category: 'Security',
-      description: 'Comprehensive security solution with AI-powered monitoring.',
-      image: 'https://images.pexels.com/photos/5598289/pexels-photo-5598289.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop'
-    },
-    {
-      id: 3,
-      name: 'LED Control Panel',
-      category: 'Electronics',
-      description: 'Advanced LED control system with remote management capabilities.',
-      image: 'https://images.pexels.com/photos/442150/pexels-photo-442150.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop'
-    },
-    {
-      id: 4,
-      name: 'Glass Entry System',
-      category: 'Door Systems',
-      description: 'Modern glass entry system with biometric access control.',
-      image: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop'
-    }
-  ]);
+  const [products, setProducts] = useState<Product[]>([]);
+    
 
   const [categories] = useState<Category[]>([
     { id: 1, name: 'Door Systems', description: 'Automatic and manual door solutions' },
@@ -135,22 +106,8 @@ function App() {
   ]);
 
   // New states for additional features
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([
-    {
-      id: 1,
-      clientName: 'Ashish Joseph',
-      rating: 5,
-      description: 'Working with Alnahda Automatic Doors was a seamless experience from start to finish. Their team demonstrated exceptional professionalism, timely communication, and expert-level installation. The automatic sliding doors we ordered for our commercial property were delivered on time, installed with precision, and have been working flawlessly ever since. We highly recommend Alnahda for anyone looking for reliable and modern door automation solutions.',
-      date: '2024-01-20'
-    },
-    {
-      id: 2,
-      clientName: 'Maria Rodriguez',
-      rating: 5,
-      description: 'Outstanding service and product quality. The team was professional and delivered exactly what we needed for our office building.',
-      date: '2024-01-18'
-    }
-  ]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+
 
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([
     {
@@ -180,36 +137,19 @@ function App() {
   ]);
 
   const [contactInfo, setContactInfo] = useState<ContactInfo>({
-    email: 'nahdadoors@gmail.com',
-    phone: '+971 50 807 5999',
-    address: 'PO BOX: 4124, AL YARMOOK',
-    city: 'SHARJAH',
-    country: 'UAE',
-    mapUrl: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d36605.49332444874152d55.40330559999996!3d25.354777999999942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f'
+    email: 'loading...',
+    phone: 'loading...',
+    address: 'loading...',
+    city: 'loading...',
+    country: 'loading...',
+    mapUrl: 'loading...',
+    compdes: 'loading...',
   });
 
-  const [aboutUsInfo, setAboutUsInfo] = useState<AboutUsInfo>({
-    content: `For nearly half a century, Alnahda Doors has stood as the UAE's premier manufacturer of exceptional doors and windows, setting the industry standard for excellence through our unwavering dedication to superior craftsmanship, cutting-edge innovation, and uncompromising security solutions. As pioneers in our field, we transform work and working spaces with masterfully engineered products that blend timeless elegance with modern functionality, serving discerning homeowners, businesses, and architects across the region.
-
-Our artisans and engineers meticulously work with only the finest materials - premium steel, exquisite woods, aircraft-grade aluminum, and crystal-clear glass - to create stunning, made-to-measure installations that endure for generations. Beyond our expansive range of interior systems, automated entries, fire-rated barriers, and luxury glazing solutions, we deliver peace of mind through our white-glove service, precision scheduling, and transparent pricing. At Alnahda Doors, we don't just install doors; we craft gateways to possibility, ensuring every entrance tells your unique story while providing unmatched security and lasting beauty.`,
-    lastUpdated: '2024-01-15'
-  });
 
   // Offers states
-  const [offers, setOffers] = useState<Offer[]>([
-    {
-      id: 1,
-      title: 'New Year Special Discount',
-      description: 'Get 20% off on all automatic door systems. Limited time offer valid until January 31st, 2024.',
-      date: '2024-01-31'
-    },
-    {
-      id: 2,
-      title: 'Free Installation Package',
-      description: 'Free professional installation with purchase of any security system package worth AED 5000 or more.',
-      date: '2024-02-15'
-    }
-  ]);
+const [offers, setOffers] = useState<Offer[]>([]);
+
 
   const [newOffer, setNewOffer] = useState({
     title: '',
@@ -221,6 +161,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
   const [productName, setProductName] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [description, setDescription] = useState('');
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   // Testimonial form states
   const [newTestimonial, setNewTestimonial] = useState({
@@ -234,8 +175,6 @@ Our artisans and engineers meticulously work with only the finest materials - pr
     description: ''
   });
 
-  // About Us form state
-  const [aboutUsContent, setAboutUsContent] = useState(aboutUsInfo.content);
 
   const menuItems = [
     { name: 'Products', icon: Package },
@@ -249,13 +188,153 @@ Our artisans and engineers meticulously work with only the finest materials - pr
     { name: 'About Us', icon: Info },
   ];
 
-  // Check if user is already logged in on component mount
   useEffect(() => {
-    const loginStatus = localStorage.getItem('isAdminLoggedIn');
-    if (loginStatus === 'true') {
-      setIsLoggedIn(true);
+    const fetchContactInfo = async () => {
+      const { data, error } = await supabase
+        .from('contacts')
+        .select('*')
+        .limit(1) // Assuming you only have one row for contact info
+        .single(); // Use .single() to get a single object, not an array
+
+      if (error) {
+        console.error('Error fetching contact info:', error);
+      } else if (data) {
+        setContactInfo({
+          id: data.id,
+          email: data.email,
+          phone: data.phone,
+          address: data.address,
+          city: data.city,
+          country: data.country,
+          mapUrl: data.gmap,
+          compdes: data.compdes
+        });
+      }
+    };
+
+    const fetchTestimonials = async () => {
+        const { data, error } = await supabase
+            .from('testimonials')
+            .select('*')
+            .order('created_at', { ascending: false }); // Get newest first
+
+        if (error) {
+            console.error('Error fetching testimonials:', error);
+        } else if (data) {
+            // Map the database response (snake_case) to our component's state (camelCase)
+            const formattedData = data.map(item => ({
+                id: item.id,
+                clientName: item.client_name,
+                rating: item.rating,
+                description: item.description,
+                date: new Date(item.created_at).toISOString().split('T')[0] // Format date
+            }));
+            setTestimonials(formattedData);
+        }
+    };
+
+     const fetchOffers = async () => {
+        const { data, error } = await supabase
+            .from('offers')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Error fetching offers:', error);
+        } else if (data) {
+            const formattedData = data.map(item => ({
+                id: item.id,
+                title: item.title,
+                description: item.description,
+                date: item.valid_until // Map valid_until to date
+            }));
+            setOffers(formattedData);
+        }
+    };
+    const fetchProducts = async () => {
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Error fetching products:', error);
+        } else if (data) {
+            const formattedData = data.map(item => ({
+                id: item.id,
+                name: item.name,
+                category: item.category,
+                description: item.description,
+                image: item.image_url // Map image_url to image
+            }));
+            setProducts(formattedData);
+        }
+    };
+
+    if (isLoggedIn) {
+        fetchContactInfo();
+        fetchTestimonials();
+        fetchOffers();
+        fetchProducts();
     }
-  }, []);
+  }, [isLoggedIn]); // Re-fetch when login status changes
+
+
+  // Updated function to save contact info to Supabase
+  const handleSaveContactInfo = async () => {
+    console.log(contactInfo);
+    if (!contactInfo.id) {
+        alert('Contact information not loaded yet. Please wait.');
+        return;
+    }
+    const { data, error } = await supabase
+      .from('contacts')
+      .update({
+        email: contactInfo.email,
+        phone: contactInfo.phone,
+        address: contactInfo.address,
+        city: contactInfo.city,
+        country: contactInfo.country,
+        gmap: contactInfo.mapUrl, // Ensure 'gmap' is the correct column name in your DB
+        compdes: contactInfo.compdes,
+      })
+      .eq('id', contactInfo.id); // Specify which row to update
+
+    if (error) {
+      alert('Error saving contact information: ' + error.message);
+    } else {
+      alert('Information saved successfully!');
+    }
+  };
+
+  // Check if user is already logged in on component mount
+  // useEffect(() => {
+  //   const loginStatus = localStorage.getItem('isAdminLoggedIn');
+  //   if (loginStatus === 'true') {
+  //     setIsLoggedIn(true);
+  //   }
+  // }, []);
+
+  // ✅ ADD THIS NEW BLOCK ✅
+useEffect(() => {
+  // This listener fires right away with the current session, and again whenever it changes.
+  const { data: authListener } = supabase.auth.onAuthStateChange(
+    (event, session) => {
+      // If the session object exists, the user is logged in.
+      if (session) {
+        setIsLoggedIn(true);
+      } else {
+        // If the session object is null, the user is logged out.
+        setIsLoggedIn(false);
+      }
+    }
+  );
+
+  // This cleans up the listener when the component is removed from the screen.
+  return () => {
+    authListener.subscription.unsubscribe();
+  };
+}, []); // The empty array [] ensures this runs only once when the app loads.
 
   // Login handlers
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -329,71 +408,164 @@ Our artisans and engineers meticulously work with only the finest materials - pr
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('isAdminLoggedIn');
-    localStorage.removeItem('adminUser');
-    setIsLoggedIn(false);
-    setFormData({ username: '', password: '' });
-    setRecaptchaValue(null);
-    setError('');
-  };
+  const handleLogout = async () => {
+  // This will sign the user out and the listener will update the state.
+  await supabase.auth.signOut();
+};
 
   // Dashboard handlers
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      setSelectedImages([...selectedImages, ...Array.from(event.target.files)]);
+ const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      // Set the state to the first selected file
+      setSelectedImage(event.target.files[0]);
     }
-  };
+};
 
-  const handleAddProduct = () => {
-    if (productName && selectedCategory && description) {
-      const newProduct: Product = {
-        id: products.length + 1,
-        name: productName,
-        category: selectedCategory,
-        description: description,
-        image: 'https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop'
-      };
-      
-      setProducts([...products, newProduct]);
-      
-      // Reset form
-      setProductName('');
-      setSelectedCategory('');
-      setDescription('');
-      setSelectedImages([]);
-      
-      alert('Product added successfully!');
+  
+// --- ⬇️ MODIFIED FUNCTION ⬇️ ---
+const handleAddProduct = async () => {
+    // Check for all required fields, including the selected image
+    if (productName && selectedCategory && description && selectedImage) {
+        // Create a unique file name to prevent overwriting files
+        const fileName = `${Date.now()}_${selectedImage.name}`;
+
+        // 1. Upload the image to Supabase Storage
+        const { error: uploadError } = await supabase.storage
+            .from('productimages') // The bucket name you created
+            .upload(fileName, selectedImage);
+
+        if (uploadError) {
+            alert('Error uploading image: ' + uploadError.message);
+            return; // Stop the process if upload fails
+        }
+
+        // 2. Get the public URL of the uploaded image
+        const { data: urlData } = supabase.storage
+            .from('productimages')
+            .getPublicUrl(fileName);
+        
+        if (!urlData || !urlData.publicUrl) {
+            alert('Error getting image URL.');
+            return;
+        }
+        const imageUrl = urlData.publicUrl;
+
+        // 3. Insert the product data (including the image URL) into the database
+        const { data, error: insertError } = await supabase
+            .from('products')
+            .insert([{
+                name: productName,
+                category: selectedCategory,
+                description: description,
+                image_url: imageUrl // Save the public URL
+            }])
+            .select()
+            .single();
+
+        if (insertError) {
+            alert('Error adding product: ' + insertError.message);
+        } else if (data) {
+            const newProduct = {
+                id: data.id,
+                name: data.name,
+                category: data.category,
+                description: data.description,
+                image: data.image_url
+            };
+            setProducts([newProduct, ...products]);
+            // Reset form
+            setProductName('');
+            setSelectedCategory('');
+            setDescription('');
+            setSelectedImage(null); // Reset the selected image
+            alert('Product added successfully!');
+        }
     } else {
-      alert('Please fill in all required fields.');
+        alert('Please fill in all required fields and select an image.');
     }
-  };
+};
 
-  // New handlers for additional features
-  const handleAddTestimonial = () => {
+
+const handleDeleteProduct = async (id: number, bypassConfirm = false) => {
+    const shouldDelete = bypassConfirm || window.confirm('Are you sure you want to delete this product?');
+    if (shouldDelete) {
+        const { error } = await supabase.from('products').delete().eq('id', id);
+        if (error) {
+            alert('Error deleting product: ' + error.message);
+        } else {
+            setProducts(products.filter(p => p.id !== id));
+            if (!bypassConfirm) {
+                alert('Product deleted successfully!');
+            }
+        }
+    }
+};
+
+const handleEditProduct = (productToEdit: Product) => {
+    // Populate the form fields with the product's data
+    setProductName(productToEdit.name);
+    setSelectedCategory(productToEdit.category);
+    setDescription(productToEdit.description);
+
+    // Delete the old product entry
+    handleDeleteProduct(productToEdit.id, true);
+
+    // Scroll to the top of the page to see the populated form
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+const handleAddTestimonial = async () => {
+  console.log(testimonials);
     if (newTestimonial.clientName && newTestimonial.description) {
-      const testimonial: Testimonial = {
-        id: testimonials.length + 1,
-        clientName: newTestimonial.clientName,
-        rating: newTestimonial.rating,
-        description: newTestimonial.description,
-        date: new Date().toISOString().split('T')[0]
-      };
-      
-      setTestimonials([...testimonials, testimonial]);
-      setNewTestimonial({ clientName: '', rating: 5, description: '' });
-      alert('Testimonial added successfully!');
+      // Insert new testimonial into the Supabase table
+      const { data, error } = await supabase
+        .from('testimonials')
+        .insert([{
+          client_name: newTestimonial.clientName,
+          rating: newTestimonial.rating,
+          description: newTestimonial.description,
+        }])
+        .select()
+        .single(); // Get the newly inserted row back
+
+      if (error) {
+        alert('Error adding testimonial: ' + error.message);
+      } else if (data) {
+        // Map the new data and add it to the local state to update the UI
+        const addedTestimonial = {
+          id: data.id,
+          clientName: data.client_name,
+          rating: data.rating,
+          description: data.description,
+          date: new Date(data.created_at).toISOString().split('T')[0]
+        };
+        setTestimonials([addedTestimonial, ...testimonials]); // Add to the top of the list
+        setNewTestimonial({ clientName: '', rating: 5, description: '' });
+        alert('Testimonial added successfully!');
+      }
     } else {
       alert('Please fill in all required fields.');
     }
-  };
+};
 
-  const handleDeleteTestimonial = (id: number) => {
+
+const handleDeleteTestimonial = async (id: number) => {
     if (window.confirm('Are you sure you want to delete this testimonial?')) {
-      setTestimonials(testimonials.filter(t => t.id !== id));
-      alert('Testimonial deleted successfully!');
+      // Delete the testimonial from the Supabase table
+      const { error } = await supabase
+        .from('testimonials')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('Error deleting testimonial: ' + error.message);
+      } else {
+        // Remove the testimonial from local state to update the UI
+        setTestimonials(testimonials.filter(t => t.id !== id));
+        alert('Testimonial deleted successfully!');
+      }
     }
-  };
+};
 
   const handleAddToGallery = () => {
     if (selectedImages.length > 0 && newGalleryItem.description) {
@@ -422,45 +594,89 @@ Our artisans and engineers meticulously work with only the finest materials - pr
     }
   };
 
-  const handleSaveContactInfo = () => {
-    // In a real application, you would save this to a server
-    localStorage.setItem('contactInfo', JSON.stringify(contactInfo));
-    alert('Contact information saved successfully!');
-  };
+  // const handleSaveContactInfo = () => {
+  //   // In a real application, you would save this to a server
+  //   localStorage.setItem('contactInfo', JSON.stringify(contactInfo));
+  //   alert('Contact information saved successfully!');
+  // };
 
-  const handleSaveAboutUs = () => {
-    const updatedAboutUs = {
-      content: aboutUsContent,
-      lastUpdated: new Date().toISOString().split('T')[0]
-    };
-    setAboutUsInfo(updatedAboutUs);
-    localStorage.setItem('aboutUsInfo', JSON.stringify(updatedAboutUs));
-    alert('About Us content saved successfully!');
-  };
-
-  const handleAddOffer = () => {
+  
+const handleAddOffer = async () => {
     if (newOffer.title && newOffer.description && newOffer.date) {
-      const offer: Offer = {
-        id: offers.length + 1,
-        title: newOffer.title,
-        description: newOffer.description,
-        date: newOffer.date
-      };
-      
-      setOffers([...offers, offer]);
-      setNewOffer({ title: '', description: '', date: '' });
-      alert('Offer added successfully!');
-    } else {
-      alert('Please fill in all required fields.');
-    }
-  };
+        const { data, error } = await supabase
+            .from('offers')
+            .insert([{
+                title: newOffer.title,
+                description: newOffer.description,
+                valid_until: newOffer.date
+            }])
+            .select()
+            .single();
 
-  const handleDeleteOffer = (id: number) => {
-    if (window.confirm('Are you sure you want to delete this offer?')) {
-      setOffers(offers.filter(o => o.id !== id));
-      alert('Offer deleted successfully!');
+        if (error) {
+            alert('Error adding offer: ' + error.message);
+        } else if (data) {
+            const addedOffer = {
+                id: data.id,
+                title: data.title,
+                description: data.description,
+                date: data.valid_until
+            };
+            setOffers([addedOffer, ...offers]);
+            setNewOffer({ title: '', description: '', date: '' });
+            alert('Offer added successfully!');
+        }
+    } else {
+        alert('Please fill in all required fields.');
     }
-  };
+};
+
+
+const handleEditOffer = (offerToEdit: Offer) => {
+    // 1. Populate the 'Add New Offer' form with the data from the selected offer
+    setNewOffer({
+        title: offerToEdit.title,
+        description: offerToEdit.description,
+        date: offerToEdit.date,
+    });
+
+    // 2. Immediately delete the old offer from the database and UI, bypassing the confirmation
+    handleDeleteOfferDirect(offerToEdit.id);
+
+    // 3. (Optional but good UX) Scroll to the top of the page to see the populated form
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+const handleDeleteOfferDirect = async (id: number) => {
+    if (true) {
+        const { error } = await supabase
+            .from('offers')
+            .delete()
+            .eq('id', id);
+
+        if (error) {
+            alert('Error deleting offer: ' + error.message);
+        } else {
+            setOffers(offers.filter(o => o.id !== id));
+        }
+    }
+};
+
+const handleDeleteOffer = async (id: number) => {
+    if (window.confirm('Are you sure you want to delete this offer?')) {
+        const { error } = await supabase
+            .from('offers')
+            .delete()
+            .eq('id', id);
+
+        if (error) {
+            alert('Error deleting offer: ' + error.message);
+        } else {
+            setOffers(offers.filter(o => o.id !== id));
+            alert('Offer deleted successfully!');
+        }
+    }
+};
 
   const renderStars = (rating: number) => {
     return [...Array(5)].map((_, i) => (
@@ -523,35 +739,23 @@ Our artisans and engineers meticulously work with only the finest materials - pr
 
               {/* File Upload */}
               <div className="mb-8">
-                <label className="block text-gray-300 text-sm font-medium mb-3">Product Images</label>
-                <div className="space-y-4">
+              <label className="block text-gray-300 text-sm font-medium mb-3">Product Image</label>
+              <div className="space-y-4">
                   <input
-                    type="file"
-                    multiple
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="w-full px-4 py-3 bg-slate-600 border border-slate-500 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-400 file:text-slate-900 file:font-medium hover:file:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-200"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="w-full px-4 py-3 bg-slate-600 border border-slate-500 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-yellow-400 file:text-slate-900 file:font-medium hover:file:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-200"
                   />
-                  
-                  <button 
-                    onClick={() => document.querySelector('input[type="file"]')?.click()}
-                    className="flex items-center px-6 py-3 bg-slate-600 hover:bg-slate-500 text-yellow-400 rounded-lg transition-all duration-200 border border-yellow-400 hover:border-yellow-500"
-                  >
-                    <Plus className="w-5 h-5 mr-2" />
-                    Add More Images
-                  </button>
 
-                  {selectedImages.length > 0 && (
-                    <div className="grid grid-cols-4 gap-4 mt-4">
-                      {selectedImages.map((file, index) => (
-                        <div key={index} className="bg-slate-600 p-2 rounded-lg">
-                          <p className="text-gray-300 text-sm truncate">{file.name}</p>
-                        </div>
-                      ))}
-                    </div>
+                  {/* Display the name of the selected file */}
+                  {selectedImage && (
+                      <div className="bg-slate-600 p-2 rounded-lg">
+                          <p className="text-gray-300 text-sm truncate">{selectedImage.name}</p>
+                      </div>
                   )}
-                </div>
               </div>
+          </div>
 
               {/* Add Product Button */}
               <button 
@@ -590,12 +794,18 @@ Our artisans and engineers meticulously work with only the finest materials - pr
                     <p className="text-gray-400 text-sm mb-2">{product.category}</p>
                     <p className="text-gray-300 text-xs mb-4 line-clamp-2">{product.description}</p>
                     <div className="flex justify-between items-center">
-                      <button className="text-yellow-400 hover:text-yellow-500 font-medium text-sm transition-colors duration-200">
-                        View Details
-                      </button>
-                      <button className="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 rounded-lg text-sm font-medium transition-all duration-200">
-                        Edit
-                      </button>
+                       <div className="flex space-x-2">
+                        <button
+                            onClick={() => handleEditProduct(product)}
+                            className="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 rounded-lg text-sm font-medium transition-all duration-200">
+                            Edit
+                        </button>
+                        <button
+                            onClick={() => handleDeleteProduct(product.id)}
+                            className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-medium transition-all duration-200">
+                            Delete
+                        </button>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -691,7 +901,9 @@ Our artisans and engineers meticulously work with only the finest materials - pr
                     </div>
                     <p className="text-gray-300 mb-4">{offer.description}</p>
                     <div className="flex space-x-2">
-                      <button className="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 rounded-lg text-sm font-medium transition-all duration-200">
+                      <button
+                      onClick={() => handleEditOffer(offer)}
+                      className="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 rounded-lg text-sm font-medium transition-all duration-200">
                         Edit
                       </button>
                       <button 
@@ -914,9 +1126,6 @@ Our artisans and engineers meticulously work with only the finest materials - pr
                     </div>
                     <p className="text-gray-300 mb-4 italic">"{testimonial.description}"</p>
                     <div className="flex space-x-2">
-                      <button className="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 rounded-lg text-sm font-medium transition-all duration-200">
-                        Edit
-                      </button>
                       <button 
                         onClick={() => handleDeleteTestimonial(testimonial.id)}
                         className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-medium transition-all duration-200"
@@ -1020,20 +1229,20 @@ Our artisans and engineers meticulously work with only the finest materials - pr
                   <label className="block text-gray-300 text-sm font-medium mb-3">Company Description</label>
                   <textarea
                     rows={12}
-                    value={aboutUsContent}
-                    onChange={(e) => setAboutUsContent(e.target.value)}
+                    value={contactInfo.compdes}
+                    onChange={(e) => setContactInfo({...contactInfo, compdes: e.target.value})}
                     className="w-full px-4 py-3 bg-slate-600 border border-slate-500 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition-all duration-200 resize-none"
                   ></textarea>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <button 
-                    onClick={handleSaveAboutUs}
+                    onClick={handleSaveContactInfo}
                     className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold rounded-lg transition-all duration-200"
                   >
                     Save
                   </button>
-                  <p className="text-gray-400 text-sm">Last updated: {aboutUsInfo.lastUpdated}</p>
+                  {/* <p className="text-gray-400 text-sm">Last updated: {aboutUsInfo.lastUpdated}</p> */}
                 </div>
               </div>
             </div>
