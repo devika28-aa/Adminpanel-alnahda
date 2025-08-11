@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { Search, Upload, Plus, Package, FolderOpen, Tag, Newspaper, Image, MessageSquare, Users, Phone, Info, LogOut, CloudLightning as Lightning, Edit, Trash2, Zap, Star } from 'lucide-react';
 import logo from '../logo.png'
-import supabase from './config/supabaseConfig.js';
+import supabase from './config/supabaseConfig';
+
 interface Product {
   id: number;
   name: string;
@@ -69,6 +70,9 @@ interface Offer {
 
 function App() {
   // Login states
+
+  
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [formData, setFormData] = useState({
     username: '',
@@ -286,20 +290,31 @@ Our artisans and engineers meticulously work with only the finest materials - pr
     }
 
     setIsLoading(true);
-
     try {
       // Simulate login API call
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       // Simple credential check (in production, this would be handled by your backend)
-      if (formData.username === 'admin' && formData.password === 'admin123') {
-        // Store login status
-        localStorage.setItem('isAdminLoggedIn', 'true');
-        localStorage.setItem('adminUser', formData.username);
+      // if (formData.username === 'admin' && formData.password === 'admin123') {
+      //   // Store login status
+      //   localStorage.setItem('isAdminLoggedIn', 'true');
+      //   localStorage.setItem('adminUser', formData.username);
         
-        // Set logged in state
-        setIsLoggedIn(true);
-      } else {
+      //   // Set logged in state
+      //   setIsLoggedIn(true);
+      // } 
+      
+      let { data, error } = await supabase.auth.signUp({
+        email: formData.username+'@gmail.com',
+        password: formData.password
+      })
+      console.log(data);
+      if(data.user != null){
+         localStorage.setItem('isAdminLoggedIn', 'true');
+         localStorage.setItem('adminUser', formData.username);
+         setIsLoggedIn(true);
+      }
+      else {
         setError('Invalid username or password');
         // Reset reCAPTCHA on error
         if (recaptchaRef.current) {
@@ -462,7 +477,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
         return (
           <div className="space-y-8">
             {/* Add Product Form */}
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Add New Product</h2>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
@@ -592,7 +607,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Categories':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Categories Management</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {categories.map((category) => (
@@ -619,7 +634,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Offers':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Offers</h2>
               
               {/* Add Offer Form */}
@@ -696,7 +711,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'News':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">News Management</h2>
               <div className="space-y-6">
                 {news.map((item) => (
@@ -724,7 +739,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Team Members':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Team Members</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {teamMembers.map((member) => (
@@ -754,7 +769,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Gallery':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Gallery</h2>
               
               {/* Add to Gallery Form */}
@@ -823,7 +838,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Testimonials':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <div className="flex justify-between items-center mb-8">
                 <h2 className="text-2xl font-bold text-white">Testimonials</h2>
                 <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all duration-200">
@@ -919,7 +934,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'Contact Info':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">Edit Contact Information</h2>
               
               <div className="space-y-6">
@@ -997,7 +1012,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       case 'About Us':
         return (
           <div className="space-y-8">
-            <div className="bg-slate-900 rounded-xl p-8">
+            <div className="bg-slate-700 rounded-xl p-8">
               <h2 className="text-2xl font-bold text-white mb-8">About Us</h2>
               
               <div className="space-y-6">
@@ -1060,7 +1075,7 @@ Our artisans and engineers meticulously work with only the finest materials - pr
       </h2>
     </div>
 
-    {/* Your login form follows here... */}
+
 
 
             {/* Error Message */}
